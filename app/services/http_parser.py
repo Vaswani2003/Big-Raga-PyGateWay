@@ -1,7 +1,7 @@
 from typing import Optional, Dict, Any
 from urllib.parse import parse_qs, urlsplit
-from view_models import HTTPRequest, HTTPRequestMeta, HTTPMethod
-from core import BigLogger
+from app.view_models import HTTPRequest, HTTPRequestMeta, HTTPMethod
+from app.core import BigLogger
 
 logger = BigLogger(__name__)
 

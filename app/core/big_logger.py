@@ -21,6 +21,9 @@ class BigLogger:
         self.log_instance.propagate = False
 
         if not self.log_instance.handlers:
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
             _format: logging.Formatter = logging.Formatter(
                 "[%(asctime)s] | [%(levelname)s] | [%(name)s] | [%(message)s]"
             )
@@ -42,7 +45,8 @@ class BigLogger:
         return RotatingFileHandler(
             file_path,
             maxBytes=5 * 1024 * 1024,
-            backupCount=5
+            backupCount=5,
+            encoding="utf-8"
         )
 
     def info(self, message: str):

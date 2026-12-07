@@ -1,8 +1,14 @@
 import logging
+from enum import Enum
 from typing import Union
 from functools import lru_cache
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class OSPlatform(str, Enum):
+    WIN32: str = "win32"
+    LINUX: str = "linux"
+    DARWIN: str = "darwin"
 
 class AppBaseSettings(BaseSettings):
     model_config = SettingsConfigDict(
