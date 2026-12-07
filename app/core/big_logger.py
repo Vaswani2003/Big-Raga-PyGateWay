@@ -1,5 +1,6 @@
 import logging
 import asyncio
+import inspect
 import sys
 from pathlib import Path
 from typing import Callable
@@ -20,6 +21,9 @@ class BigLogger:
         self.log_instance.propagate = False
 
         if not self.log_instance.handlers:
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
             _format: logging.Formatter = logging.Formatter(
                 "[%(asctime)s] | [%(levelname)s] | [%(name)s] | [%(message)s]"
             )
@@ -41,7 +45,8 @@ class BigLogger:
         return RotatingFileHandler(
             file_path,
             maxBytes=5 * 1024 * 1024,
-            backupCount=5
+            backupCount=5,
+            encoding="utf-8"
         )
 
     def info(self, message: str):
@@ -60,7 +65,7 @@ class BigLogger:
     def error_decorator(self, reraise: bool = True):
 
         def decorator(fn: Callable):
-            if asyncio.iscoroutinefunction(fn):
+            if inspect.iscoroutinefunction(fn):
                 # IF Fn is async
 
                 async def async_wrapper(*args, **kwargs):
@@ -76,6 +81,8 @@ class BigLogger:
                         if reraise:
                             raise
 
+                return async_wrapper
+
             else:
                 def sync_wrapper(*args, **kwargs):
                     try:
@@ -88,3 +95,7 @@ class BigLogger:
 
                         if reraise:
                             raise
+
+                return sync_wrapper
+
+        return decorator

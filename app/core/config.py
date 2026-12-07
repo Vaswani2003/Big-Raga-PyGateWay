@@ -1,8 +1,14 @@
 import logging
+from enum import Enum
 from typing import Union
 from functools import lru_cache
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class OSPlatform(str, Enum):
+    WIN32: str = "win32"
+    LINUX: str = "linux"
+    DARWIN: str = "darwin"
 
 class AppBaseSettings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -14,6 +20,7 @@ class AppBaseSettings(BaseSettings):
 class CoreSettings(AppBaseSettings):
     HOST_IP: str = '0.0.0.0'
     PORT : int = 8000
+    MAX_REQUEST_SIZE: int = 1024 * 1024 * 10  # 10 MB
 
 class LoggerConfig(AppBaseSettings):
     LEVEL: Union[int, str]  = logging.DEBUG
